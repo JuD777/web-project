@@ -1,0 +1,180 @@
+/* ---------- SERVICES page: cards ---------- */
+
+.services {
+  /* Left/right gaps: half of the home page's side gap, and on wide screens
+     the extra space is split too (max-width grows with the window), so the
+     cards get bigger instead of the margins. */
+  max-width: calc(640px + 50vw);
+  margin: 0 auto;
+  padding: clamp(56px, 8vw, 112px) calc(var(--logo-inset) / 2) clamp(48px, 6vw, 88px);
+  /* 3 cards per row; extra cards wrap to the next row, centered. */
+  --n: 3;
+  --col-gap: clamp(28px, 3.5vw, 48px);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: flex-start;
+  column-gap: var(--col-gap);
+  row-gap: clamp(40px, 5vw, 64px);
+}
+
+.services > .service-card {
+  box-sizing: border-box;
+  /* 75% of a full third of the row, so each row is 75% as tall */
+  width: calc((100% - (var(--n) - 1) * var(--col-gap)) / var(--n) * 0.75);
+  min-width: 0;
+}
+
+/* Line between the cuts and the perm section. On its own row, exactly as long
+   as the three cards plus the two gaps between them. */
+.service-divider {
+  flex: none;
+  width: calc((100% - (var(--n) - 1) * var(--col-gap)) * 0.75 + (var(--n) - 1) * var(--col-gap));
+  height: 1px;
+  margin: 0;
+  border: 0;
+  background: var(--text);
+}
+
+/* Side by side, give every front title room for two lines so all the photos
+   line up even when a long title wraps. A title above the photo sits on it;
+   a title below the photo hangs from it. */
+@media (min-width: 901px) {
+  .service-front .service-title {
+    min-height: 2.4em;
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+  }
+
+  .service-front .service-photo + .service-title {
+    align-items: flex-start;
+  }
+}
+
+/* One card = one column: title + photo (or title + text box) */
+.service-front {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(14px, 1.6vw, 22px);
+}
+
+.service-title {
+  margin: 0;
+  font-family: "Cormorant SC", serif;
+  font-weight: 500;
+  font-size: clamp(1.05rem, 0.7rem + 0.9vw, 1.55rem);
+  letter-spacing: 0.08em;
+  line-height: 1.2;
+  color: var(--text);
+  text-align: center;
+}
+
+.service-photo {
+  margin: 0;
+  aspect-ratio: 3 / 4;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(0, 0, 0, 0.12);
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.3);
+}
+
+.service-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Slideshows: photos stacked, the current one shown; the arrows
+   (styled in index.css, same as the home page) switch between them. */
+.service-slides {
+  position: relative;
+}
+
+.service-slides img {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 0.45s ease;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.service-slides img.is-current {
+  opacity: 1;
+}
+
+/* Text card (Cold Perm): same frame as a photo, text centered inside */
+.service-text {
+  box-sizing: border-box;
+  aspect-ratio: 3 / 4;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(18px, 2vw, 32px);
+  border-radius: 12px;
+  background: #3a3d3f;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.3);
+  text-align: center;
+}
+
+.service-text p {
+  margin: 0;
+  max-width: 32ch;
+  font-family: "Cormorant", serif;
+  font-size: clamp(0.92rem, 0.75rem + 0.3vw, 1.05rem);
+  line-height: 1.55;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+/* Narrow desktop windows: tighter text, so its box stays as tall as the photos */
+@media (min-width: 901px) and (max-width: 1100px) {
+  .service-text {
+    padding: 12px;
+  }
+
+  .service-text p {
+    font-size: 0.88rem;
+    line-height: 1.4;
+  }
+}
+
+/* Phones and small tablets: one card per row */
+@media (max-width: 900px) {
+  .services {
+    flex-direction: column;
+    align-items: center;
+    row-gap: clamp(40px, 10vw, 64px);
+    padding: clamp(40px, 8vw, 64px) 8px 40px;
+  }
+
+  /* Half of the old side gap (cards were min(82vw, 340px) wide) */
+  .services > .service-card {
+    width: calc((100vw + min(82vw, 340px)) / 2);
+    max-width: 100%;
+  }
+
+  .service-divider {
+    width: calc((100vw + min(82vw, 340px)) / 2); /* same as a card */
+    max-width: 100%;
+  }
+
+  /* One card per row: every title goes above its photo */
+  .service-front .service-title {
+    order: -1;
+  }
+
+  /* On a phone the text box only needs to be as tall as its text */
+  .service-text {
+    aspect-ratio: auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .service-slides img {
+    transition: none;
+  }
+}

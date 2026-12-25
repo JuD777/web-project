@@ -3,7 +3,7 @@ main {
   max-width: none;
   margin: 0;
   padding: clamp(88px, 11vw, 108px) 0 60px;
-  background: #676d70;
+  background: #484b4d;
   border: 1px solid rgba(255, 255, 255, 0.08);
   backdrop-filter: blur(12px);
 }

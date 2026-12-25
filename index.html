@@ -1,5 +1,5 @@
--- redeploy 20261025
 <!doctype html>
+<!-- redeploy 20261025 -->
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
@@ -29,6 +29,8 @@
           </div>
           <a href="#about">ABOUT</a>
           -->
+          <a href="./index.html" aria-current="page">HOME</a>
+          <a href="./services.html">SERVICES</a>
           <div class="dropdown">
             <span
               class="dropdown-trigger"
@@ -53,19 +55,41 @@
     </header>
 
     <div class="page-stack">
-    
-    <div class="top-banner">
-      <img src="./images/home4.png" alt="Hair styling showcase" />
-      <!-- hidden 
-      <div class="banner-slogan">
-        <span class="slogan-main">shaped with intention</span>
-        <span class="slogan-sub">resonance over explanation</span>
-      </div>
-      -->
-    </div>
-    
     <main>
       <section id="about" class="home">
+        <div class="photo-stack" id="photo-stack" role="region"
+             aria-roledescription="carousel" aria-label="Photo slideshow">
+          <!-- Photos come from images_new_design: h1, h2, ... in number order. -->
+          <figure class="stack-card is-top">
+            <img src="./images/stack/h1.jpg?v=448de7" alt="Short textured cut, back view" />
+          </figure>
+          <figure class="stack-card">
+            <img src="./images/stack/h2.jpg?v=4c93c4" alt="Long layered cut with bangs, front view" />
+          </figure>
+          <figure class="stack-card">
+            <img src="./images/stack/h3.jpg?v=aedf9d" alt="Short textured cut, front view" />
+          </figure>
+          <figure class="stack-card">
+            <img src="./images/stack/h4.jpg?v=23ea62" alt="Short cold perm, back view" />
+          </figure>
+          <figure class="stack-card">
+            <img src="./images/stack/h5.jpg?v=904260" alt="Long layered cut with curtain bangs, front view" />
+          </figure>
+          <button type="button" class="stack-arrow stack-prev" aria-label="Previous photo">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg>
+          </button>
+          <button type="button" class="stack-arrow stack-next" aria-label="Next photo">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg>
+          </button>
+        </div>
+
+        <div class="about-side">
+        <figure class="about-photo">
+          <img
+            src="./images/aboutme.JPG"
+            alt="About Me"
+          />
+        </figure>
         <div class="about-copy">
           <p class="about-text">
             I grew up between China and Singapore before settling in Canada, where I studied at McGill and continue to live and work. Moving across cultures has shaped how I see beauty — fluid and layered.
@@ -83,12 +107,7 @@
               Currently working as an Independent Hairstylist in Montreal.
             </p>
         </div>
-        <figure class="about-photo">
-          <img
-            src="./images/aboutme.JPG"
-            alt="About Me"
-          />
-        </figure>
+        </div>
       </section>
     </main>
     <footer id="contact" class="site-footer">
@@ -168,6 +187,72 @@
           .addEventListener("change", function (ev) {
             if (!ev.matches) setOpen(false);
           });
+      })();
+    </script>
+    <script>
+      (function () {
+        var stack = document.getElementById("photo-stack");
+        if (!stack) return;
+        var cards = Array.prototype.slice.call(stack.querySelectorAll(".stack-card"));
+        var current = 0;
+        var AUTO_MS = 5000; // time each photo stays before moving on
+        var timer = null;
+
+        function show(i) {
+          current = (i + cards.length) % cards.length;
+          cards.forEach(function (card, k) {
+            card.classList.toggle("is-top", k === current);
+            card.setAttribute("aria-hidden", k === current ? "false" : "true");
+          });
+        }
+
+        function restartTimer() {
+          clearInterval(timer);
+          if (cards.length < 2) return;
+          if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+          timer = setInterval(function () { show(current + 1); }, AUTO_MS);
+        }
+
+        // Arrows switch right away and restart the countdown, so the
+        // photo the visitor picked gets a full turn on screen.
+        function jump(step) {
+          show(current + step);
+          restartTimer();
+        }
+        stack.querySelector(".stack-prev").addEventListener("click", function () { jump(-1); });
+        stack.querySelector(".stack-next").addEventListener("click", function () { jump(1); });
+        stack.addEventListener("keydown", function (e) {
+          if (e.key === "ArrowLeft") jump(-1);
+          if (e.key === "ArrowRight") jump(1);
+        });
+
+        // Pause while the tab is hidden, so it doesn't race ahead.
+        document.addEventListener("visibilitychange", function () {
+          if (document.hidden) clearInterval(timer);
+          else restartTimer();
+        });
+
+        // Keep the photo exactly as tall as the right column (photo + text)
+        // on the two-column layout, so their tops and bottoms line up.
+        var side = document.querySelector(".about-side");
+        var twoColumns = window.matchMedia("(min-width: 901px)");
+        function matchHeight() {
+          if (!side || !twoColumns.matches) {
+            stack.style.removeProperty("--stack-w");
+            return;
+          }
+          var h = side.getBoundingClientRect().height;
+          stack.style.setProperty("--stack-w", (h * 3) / 4 + "px");
+        }
+        if (side && window.ResizeObserver) {
+          new ResizeObserver(matchHeight).observe(side);
+        }
+        twoColumns.addEventListener("change", matchHeight);
+        window.addEventListener("load", matchHeight);
+        matchHeight();
+
+        show(0);
+        restartTimer();
       })();
     </script>
     <script>

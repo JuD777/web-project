@@ -1,0 +1,287 @@
+<!doctype html>
+<!-- redeploy 20261025 -->
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SERVICES · YIGONG</title>
+    <link rel="stylesheet" href="./css/site-shared.css" />
+    <link rel="stylesheet" href="./css/index.css" />
+    <link rel="stylesheet" href="./css/services.css" />
+  </head>
+
+  <body>
+    <header>
+      <div class="header-inner">
+        <a class="logo" href="./index.html">YIGONG</a>
+        <nav>
+          <!-- hidden 
+          <div class="dropdown" id="nav-gallery-dropdown">
+            <a
+              href="./gallery.html"
+              class="gallery-nav-trigger"
+              aria-haspopup="true"
+              aria-expanded="false"
+              >GALLERY</a>
+            <div class="dropdown-menu">
+              <a href="./gallery.html#cut">CUT</a>
+              <a href="./gallery.html#perm">PERM</a>
+            </div>
+          </div>
+          <a href="#about">ABOUT</a>
+          -->
+          <a href="./index.html">HOME</a>
+          <a href="./services.html" aria-current="page">SERVICES</a>
+          <div class="dropdown">
+            <span
+              class="dropdown-trigger"
+              aria-haspopup="true"
+              aria-expanded="false"
+              >CONTACT</span>
+            <div class="dropdown-menu">
+              <a
+                href="https://www.phorest.com/salon/insalonsaintmathieu/book/services?staffId=wlkLj4vGhzkLY0ml1xv-aw"
+                target="_blank"
+                rel="noopener noreferrer"
+                >BOOK ME</a>
+              <a
+                href="https://www.instagram.com/yg.0909/"
+                target="_blank"
+                rel="noopener noreferrer"
+                >INSTAGRAM</a>
+            </div>
+          </div>
+        </nav>
+      </div>
+    </header>
+
+    <div class="page-stack">
+    <main>
+      <section class="services" aria-label="Signature services">
+        <!-- Photo cards are slideshows; the arrows switch between the photos.
+             Photos come from images_new_design, by file name, in number order:
+             textureN = Short Textured Cut, layerN = Long Layered Cut,
+             wolfN = Wolf Cut, permsN = Cold Perm Short, permlN = Cold Perm Long.
+             A name starting with _ (e.g. _texture1) is hidden: its line is
+             commented out. The first visible photo has class="is-current".
+             ?v=... changes with the photo, so browsers never show an old one. -->
+
+        <article class="service-card">
+          <div class="service-front">
+            <h2 class="service-title"><span class="service-title-text">Short Textured Cut</span></h2>
+            <figure class="service-photo service-slides" aria-roledescription="carousel" aria-label="Short Textured Cut photos">
+                <!-- hidden: <img src="./images/services/_texture1.jpg?v=c862d8" alt="Short textured cut, three-quarter view" /> -->
+                <!-- hidden: <img src="./images/services/_texture2.jpg?v=f38ebd" alt="Short textured cut, back view" /> -->
+                <img src="./images/services/texture1.jpg?v=3ae145" alt="Short textured cut, back view" class="is-current" />
+                <img src="./images/services/texture2.jpg?v=ff5889" alt="Short textured cut, three-quarter view" />
+                <img src="./images/services/texture3.jpg?v=17a3b6" alt="Short textured cut, back view" />
+                <img src="./images/services/texture4.jpg?v=88e82f" alt="Short textured cut, front view" />
+                <img src="./images/services/texture5.jpg?v=58da7a" alt="Short textured cut, front view" />
+                <img src="./images/services/texture6.jpg?v=d2c34c" alt="Short textured cut, back view" />
+                <button type="button" class="stack-arrow stack-prev" aria-label="Previous photo">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg>
+                </button>
+                <button type="button" class="stack-arrow stack-next" aria-label="Next photo">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg>
+                </button>
+            </figure>
+          </div>
+        </article>
+
+        <article class="service-card">
+          <div class="service-front">
+            <figure class="service-photo service-slides" aria-roledescription="carousel" aria-label="Long Layered Cut photos">
+                <img src="./images/services/layer1.jpg?v=1847bc" alt="Long layered cut with bangs, front view" class="is-current" />
+                <img src="./images/services/layer2.jpg?v=e52243" alt="Long layered cut, back view" />
+                <img src="./images/services/layer3.jpg?v=bc5561" alt="Long layered cut with curtain bangs, side view" />
+                <button type="button" class="stack-arrow stack-prev" aria-label="Previous photo">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg>
+                </button>
+                <button type="button" class="stack-arrow stack-next" aria-label="Next photo">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg>
+                </button>
+            </figure>
+            <h2 class="service-title"><span class="service-title-text">Long Layered Cut</span></h2>
+          </div>
+        </article>
+
+        <article class="service-card">
+          <div class="service-front">
+            <h2 class="service-title"><span class="service-title-text">Wolf Cut</span></h2>
+            <figure class="service-photo service-slides" aria-roledescription="carousel" aria-label="Wolf Cut photos">
+                <img src="./images/services/wolf1.jpg?v=20e2d0" alt="Wolf cut, back view" class="is-current" />
+                <img src="./images/services/wolf2.jpg?v=baab49" alt="Wolf cut, side view" />
+                <img src="./images/services/wolf3.jpg?v=01da92" alt="Wolf cut with short bangs, side view" />
+                <button type="button" class="stack-arrow stack-prev" aria-label="Previous photo">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg>
+                </button>
+                <button type="button" class="stack-arrow stack-next" aria-label="Next photo">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg>
+                </button>
+            </figure>
+          </div>
+        </article>
+
+        <hr class="service-divider" />
+
+        <article class="service-card">
+          <div class="service-front">
+            <h2 class="service-title"><span class="service-title-text">Cold Perm</span></h2>
+            <div class="service-text">
+              <p>
+                This technique sets lasting curl or wave with a perm solution
+                and rods, processed with heat and then the neutralizer. It
+                creates texture and volume, with curls that appear most defined
+                when wet, and is recommended to style with curl cream or
+                mousse. Results typically last a few months.
+              </p>
+            </div>
+          </div>
+        </article>
+
+        <article class="service-card">
+          <div class="service-front">
+            <figure class="service-photo service-slides" aria-roledescription="carousel" aria-label="Cold Perm Short photos">
+                <!-- hidden: <img src="./images/services/_perms2.jpg?v=773a5c" alt="Short cold perm, back view" /> -->
+                <!-- hidden: <img src="./images/services/_perms4.jpg?v=c674f6" alt="Short cold perm, back view" /> -->
+                <img src="./images/services/perms1.jpg?v=2102fe" alt="Short cold perm, three-quarter view" class="is-current" />
+                <img src="./images/services/perms2.jpg?v=e9c5c2" alt="Short cold perm, front view" />
+                <img src="./images/services/perms3.jpg?v=73dd57" alt="Short cold perm, side view" />
+                <button type="button" class="stack-arrow stack-prev" aria-label="Previous photo">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg>
+                </button>
+                <button type="button" class="stack-arrow stack-next" aria-label="Next photo">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg>
+                </button>
+            </figure>
+            <h2 class="service-title"><span class="service-title-text">Cold Perm Short</span></h2>
+          </div>
+        </article>
+
+        <article class="service-card">
+          <div class="service-front">
+            <h2 class="service-title"><span class="service-title-text">Cold Perm Long</span></h2>
+            <figure class="service-photo service-slides" aria-roledescription="carousel" aria-label="Cold Perm Long photos">
+                <!-- hidden: <img src="./images/services/_perml2.jpg?v=83f0e2" alt="Long cold perm, back view" /> -->
+                <img src="./images/services/perml1.jpg?v=ac36e3" alt="Long cold perm with curly bangs, side view" class="is-current" />
+                <button type="button" class="stack-arrow stack-prev" aria-label="Previous photo">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg>
+                </button>
+                <button type="button" class="stack-arrow stack-next" aria-label="Next photo">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg>
+                </button>
+            </figure>
+          </div>
+        </article>
+      </section>
+    </main>
+    <footer id="contact" class="site-footer">
+      <div>
+        <div class="footer-copyright">© 2026 YIGONG</div>
+      </div>
+
+      <div class="footer-socials">
+        <!-- Instagram -->
+        <a
+          class="footer-icon-link"
+          href="https://www.instagram.com/yg.0909/"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="2" width="20" height="20" rx="5"/>
+            <circle cx="12" cy="12" r="5"/>
+            <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/>
+          </svg>
+        </a>
+
+        <!-- Threads -->
+        <a
+          class="footer-icon-link"
+          href="https://www.threads.com/@yg.0909"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M12.186 24h-.007c-3.581-.024-6.334-1.205-8.184-3.509C2.35 18.44 1.5 15.586 1.472 12.01v-.017c.03-3.579.879-6.43 2.525-8.482C5.845 1.205 8.6.024 12.18 0h.014c2.746.02 5.043.725 6.826 2.098 1.677 1.29 2.858 3.13 3.509 5.467l-2.04.569c-1.104-3.96-3.898-5.984-8.304-6.015-2.91.022-5.11.936-6.54 2.717C4.307 6.504 3.616 8.914 3.589 12c.027 3.086.718 5.496 2.057 7.164 1.43 1.783 3.631 2.698 6.54 2.717 2.623-.02 4.358-.631 5.8-2.045 1.647-1.613 1.618-3.593 1.09-4.798-.31-.71-.873-1.3-1.634-1.75-.192 1.352-.622 2.446-1.284 3.272-.886 1.102-2.14 1.704-3.73 1.79-1.202.065-2.361-.218-3.259-.801-1.063-.689-1.685-1.74-1.752-2.964-.065-1.19.408-2.285 1.33-3.082.88-.76 2.119-1.207 3.583-1.291a13.853 13.853 0 0 1 3.02.142c-.126-.742-.375-1.332-.75-1.757-.513-.583-1.301-.88-2.344-.887h-.045c-.797 0-1.821.199-2.498 1.17l-1.734-1.179c.934-1.37 2.354-2.131 4.232-2.148 3.843.03 5.965 2.422 5.965 6.682v.075a7.31 7.31 0 0 1-.116 1.314 5.55 5.55 0 0 1 1.347 1.316c.933 1.277 1.19 2.93.73 4.65-.603 2.266-2.508 4.12-5.032 4.968-.945.316-1.968.476-3.051.476z"/>
+        </svg>
+      </a>
+      </div>
+    </footer>
+    </div>
+    <script>
+      (function () {
+        var dropdown = document.getElementById("nav-gallery-dropdown");
+        if (!dropdown) return;
+        var trigger = dropdown.querySelector(".gallery-nav-trigger");
+        var menu = dropdown.querySelector(".dropdown-menu");
+        if (!trigger || !menu) return;
+
+        function isNoHoverPrimary() {
+          return window.matchMedia("(hover: none)").matches;
+        }
+
+        function setOpen(open) {
+          dropdown.classList.toggle("is-open", open);
+          trigger.setAttribute("aria-expanded", open ? "true" : "false");
+        }
+
+        trigger.addEventListener("click", function (e) {
+          if (!isNoHoverPrimary()) return;
+          if (dropdown.classList.contains("is-open")) {
+            setOpen(false);
+            return;
+          }
+          e.preventDefault();
+          setOpen(true);
+        });
+
+        menu.querySelectorAll("a").forEach(function (link) {
+          link.addEventListener("click", function () {
+            setOpen(false);
+          });
+        });
+
+        document.addEventListener("click", function (e) {
+          if (!dropdown.classList.contains("is-open")) return;
+          if (!dropdown.contains(e.target)) setOpen(false);
+        });
+
+        window
+          .matchMedia("(hover: none)")
+          .addEventListener("change", function (ev) {
+            if (!ev.matches) setOpen(false);
+          });
+      })();
+    </script>
+    <script>
+      // Photo slideshows: the arrows jump to the previous / next photo.
+      document.querySelectorAll(".service-slides").forEach(function (box) {
+        var imgs = Array.prototype.slice.call(box.querySelectorAll("img"));
+        var current = 0;
+        function show(i) {
+          current = (i + imgs.length) % imgs.length;
+          imgs.forEach(function (img, k) {
+            img.classList.toggle("is-current", k === current);
+          });
+        }
+        box.querySelector(".stack-prev").addEventListener("click", function () { show(current - 1); });
+        box.querySelector(".stack-next").addEventListener("click", function () { show(current + 1); });
+        box.addEventListener("keydown", function (e) {
+          if (e.key === "ArrowLeft") show(current - 1);
+          if (e.key === "ArrowRight") show(current + 1);
+        });
+      });
+    </script>
+    <script>
+      document.querySelectorAll(".dropdown-trigger").forEach(function(trigger) {
+        trigger.addEventListener("click", function() {
+          const dropdown = trigger.closest(".dropdown");
+          const isOpen = dropdown.classList.toggle("is-open");
+      
+          trigger.setAttribute("aria-expanded", isOpen);
+        });
+      });
+      </script>
+  </body>
+</html>
